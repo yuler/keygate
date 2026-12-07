@@ -1,0 +1,15 @@
+services:
+  keygate:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      KEYGATE_ADMIN_TOKEN: ${KEYGATE_ADMIN_TOKEN:-dev-admin-token-change-me}
+      KEYGATE_SECRET_KEY: ${KEYGATE_SECRET_KEY:-dev-secret-change-me-32bytes!!}
+      KEYGATE_DB_PATH: /data/keygate.db
+      KEYGATE_ADDR: ":8080"
+    volumes:
+      - keygate-data:/data
+
+volumes:
+  keygate-data:
